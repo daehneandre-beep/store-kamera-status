@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-17T17:16:20+01:00",
+  "aktualisiert": "2026-12-17T17:27:17+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -18,7 +18,7 @@
     {
       "store": "Hamburg",
       "name": "HH Laden Mitte",
-      "akku": 77,
+      "akku": 76,
       "sd": "ok",
       "online": true
     },
@@ -53,21 +53,21 @@
     {
       "store": "Oberhausen",
       "name": "Can Oberhausen vorne",
-      "akku": 97,
+      "akku": 98,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Oberhausen",
       "name": "Kasse Store Oberhausen",
-      "akku": 91,
+      "akku": 90,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Oberhausen",
       "name": "Oberhausen Lager",
-      "akku": 54,
+      "akku": 53,
       "sd": "ok",
       "online": true
     }
