@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-17T14:43:04+01:00",
+  "aktualisiert": "2026-12-17T14:54:01+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -39,28 +39,28 @@
     {
       "store": "München",
       "name": "Kamera Eingang München",
-      "akku": 32,
+      "akku": 31,
       "sd": "ok",
       "online": true
     },
     {
       "store": "München",
       "name": "Kamera Kasse München",
-      "akku": 83,
+      "akku": 82,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Oberhausen",
       "name": "Can Oberhausen vorne",
-      "akku": 54,
+      "akku": 60,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Oberhausen",
       "name": "Kasse Store Oberhausen",
-      "akku": 100,
+      "akku": 99,
       "sd": "ok",
       "online": true
     },
