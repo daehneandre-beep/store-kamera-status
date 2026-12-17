@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-17T14:54:01+01:00",
+  "aktualisiert": "2026-12-17T15:04:57+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -11,7 +11,7 @@
     {
       "store": "Hamburg",
       "name": "HH Kasse und Hasselblad",
-      "akku": 60,
+      "akku": 59,
       "sd": "ok",
       "online": true
     },
@@ -53,14 +53,14 @@
     {
       "store": "Oberhausen",
       "name": "Can Oberhausen vorne",
-      "akku": 60,
+      "akku": 65,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Oberhausen",
       "name": "Kasse Store Oberhausen",
-      "akku": 99,
+      "akku": 98,
       "sd": "ok",
       "online": true
     },
