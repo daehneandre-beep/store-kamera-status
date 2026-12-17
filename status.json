@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-17T20:11:24+01:00",
+  "aktualisiert": "2026-12-17T20:22:21+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -39,7 +39,7 @@
     {
       "store": "München",
       "name": "Kamera Eingang München",
-      "akku": 26,
+      "akku": 25,
       "sd": "ok",
       "online": true
     },
