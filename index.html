@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kamera-Status DJI Stores</title>
+<style>
+  :root{
+    --bg:#0f1115; --karte:#1a1d24; --rand:#2a2f3a; --text:#e8eaed; --grau:#9aa0ac;
+    --gruen:#2fbf71; --gelb:#e8b23a; --rot:#e5484d; --blau:#4a9eff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.4;
+    padding:16px 14px calc(28px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  h1{font-size:1.25rem;font-weight:650}
+  .stand{font-size:.8rem;color:var(--grau)}
+  .stand.alt{color:var(--gelb)}
+  .warnbanner{background:rgba(229,72,77,.12);border:1px solid var(--rot);color:#ffb4b6;
+    border-radius:10px;padding:10px 12px;margin:12px 0;font-size:.9rem;display:none}
+  .store{margin-top:22px}
+  .store h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--grau);
+    margin-bottom:9px;font-weight:600}
+  .karte{background:var(--karte);border:1px solid var(--rand);border-radius:12px;
+    padding:12px 14px;margin-bottom:9px}
+  .kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+  .kname{font-size:.98rem;font-weight:550}
+  .akkuwert{font-size:.95rem;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .balken{height:7px;border-radius:4px;background:#2a2f3a;overflow:hidden;margin-bottom:9px}
+  .balken i{display:block;height:100%;border-radius:4px}
+  .marker{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{font-size:.76rem;padding:3px 9px;border-radius:20px;background:#22262f;color:var(--grau);
+    border:1px solid var(--rand);display:inline-flex;align-items:center;gap:5px}
+  .chip.gut{color:#bfe9cf;border-color:rgba(47,191,113,.4)}
+  .chip.warn{color:#ffd79a;border-color:rgba(232,178,58,.5);background:rgba(232,178,58,.08)}
+  .chip.rot{color:#ffb4b6;border-color:rgba(229,72,77,.5);background:rgba(229,72,77,.1)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+  .offline{opacity:.6}
+  .fuss{margin-top:26px;text-align:center;color:var(--grau);font-size:.75rem}
+  .ladehinweis{text-align:center;color:var(--grau);padding:40px 0;font-size:.95rem}
+  button.neu{background:#22262f;color:var(--text);border:1px solid var(--rand);
+    border-radius:8px;padding:5px 12px;font-size:.8rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>📷 Kamera-Status</h1>
+  <span class="stand" id="stand">lädt…</span>
+</header>
+<div class="warnbanner" id="warnbanner"></div>
+<div id="inhalt"><div class="ladehinweis">Daten werden geladen…</div></div>
+<div class="fuss">
+  Aktualisiert sich automatisch alle 2 Minuten &nbsp;·&nbsp;
+  <button class="neu" onclick="laden()">Jetzt aktualisieren</button>
+</div>
+
+<script>
+const QUELLE = "status.json";
+const DEMO = new URLSearchParams(location.search).has("demo");
+
+const DEMO_DATEN = {
+  aktualisiert: new Date().toISOString(),
+  kameras: [
+    {store:"Hamburg", name:"HH Hamburg Vorne", akku:45, sd:"ok", online:true},
+    {store:"Hamburg", name:"HH Kasse und Hasselblad", akku:76, sd:"ok", online:true},
+    {store:"Hamburg", name:"HH Lager", akku:95, sd:"ok", online:true},
+    {store:"Hamburg", name:"Lager Hamburg 2", akku:52, sd:"fehlt", online:true},
+    {store:"Oberhausen", name:"Kasse Store Oberhausen", akku:100, sd:"ok", online:true},
+    {store:"Oberhausen", name:"Oberhausen Lager", akku:7, sd:"ok", online:true},
+    {store:"München", name:"Kamera Eingang München", akku:14, sd:"ok", online:false},
+    {store:"München", name:"Kamera Kasse München", akku:100, sd:"ok", online:true},
+  ]
+};
+
+function akkufarbe(p){ if(p===null) return "var(--grau)"; if(p<20) return "var(--rot)"; if(p<50) return "var(--gelb)"; return "var(--gruen)"; }
+
+function sdChip(sd){
+  if(sd==="ok") return '<span class="chip gut"><span class="dot"></span>SD ok</span>';
+  if(sd==="fehlt") return '<span class="chip rot"><span class="dot"></span>SD fehlt!</span>';
+  if(sd && sd.indexOf("fehler")===0) return '<span class="chip rot"><span class="dot"></span>SD defekt</span>';
+  return '<span class="chip"><span class="dot"></span>SD ?</span>';
+}
+
+function vorXMin(iso){
+  const min = Math.round((Date.now() - new Date(iso).getTime())/60000);
+  if(min<1) return "gerade eben";
+  if(min===1) return "vor 1 Minute";
+  if(min<60) return "vor "+min+" Minuten";
+  const h=Math.floor(min/60); return "vor "+h+(h===1?" Stunde":" Stunden");
+}
+
+function zeichnen(d){
+  const stand=document.getElementById("stand");
+  const alter = (Date.now()-new Date(d.aktualisiert).getTime())/60000;
+  stand.textContent = "Stand: "+vorXMin(d.aktualisiert);
+  stand.className = alter>20 ? "stand alt" : "stand";
+
+  const banner=document.getElementById("warnbanner");
+  if(alter>20){
+    banner.style.display="block";
+    banner.textContent="⚠ Die Daten sind über "+Math.round(alter)+" Minuten alt. Vielleicht läuft der Wächter auf dem Pi gerade nicht.";
+  } else banner.style.display="none";
+
+  const stores={};
+  d.kameras.forEach(k=>{ (stores[k.store]=stores[k.store]||[]).push(k); });
+
+  let html="";
+  Object.keys(stores).sort().forEach(store=>{
+    html+='<div class="store"><h2>'+store+'</h2>';
+    stores[store].forEach(k=>{
+      const off = !k.online;
+      const akkuText = k.akku===null ? "–" : k.akku+" %";
+      const breite = k.akku===null ? 0 : Math.max(3,k.akku);
+      html+='<div class="karte'+(off?' offline':'')+'">'
+        +'<div class="kopf"><span class="kname">'+escape(k.name)+'</span>'
+        +'<span class="akkuwert" style="color:'+akkufarbe(k.akku)+'">'+(off?'offline':'🔋 '+akkuText)+'</span></div>';
+      if(!off){
+        html+='<div class="balken"><i style="width:'+breite+'%;background:'+akkufarbe(k.akku)+'"></i></div>';
+      }
+      html+='<div class="marker">'+sdChip(k.sd);
+      if(off) html+='<span class="chip rot"><span class="dot"></span>offline</span>';
+      else html+='<span class="chip gut"><span class="dot"></span>online</span>';
+      if(k.akku!==null && k.akku<20 && !off) html+='<span class="chip warn"><span class="dot"></span>bitte laden</span>';
+      html+='</div></div>';
+    });
+    html+='</div>';
+  });
+  document.getElementById("inhalt").innerHTML=html;
+}
+
+function escape(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+async function laden(){
+  if(DEMO){ zeichnen(DEMO_DATEN); return; }
+  try{
+    const r = await fetch(QUELLE+"?t="+Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    zeichnen(await r.json());
+  }catch(e){
+    document.getElementById("stand").textContent="";
+    document.getElementById("inhalt").innerHTML=
+      '<div class="ladehinweis">Noch keine Daten vom Pi vorhanden,<br>oder die Statusdatei ist nicht erreichbar.<br><br>'
+      +'Der Wächter lädt alle 5 Minuten hoch – bitte gleich noch einmal probieren.</div>';
+  }
+}
+
+laden();
+setInterval(laden, 120000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) laden(); });
+</script>
+</body>
+</html>
