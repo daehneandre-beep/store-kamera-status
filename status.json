@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-18T17:52:12+01:00",
+  "aktualisiert": "2026-12-18T18:03:07+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -11,14 +11,14 @@
     {
       "store": "Hamburg",
       "name": "HH Kasse und Hasselblad",
-      "akku": 46,
+      "akku": 45,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Hamburg",
       "name": "HH Laden Mitte",
-      "akku": 68,
+      "akku": 67,
       "sd": "ok",
       "online": true
     },
