@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-21T13:48:56+01:00",
+  "aktualisiert": "2026-12-21T13:59:51+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -11,14 +11,14 @@
     {
       "store": "Hamburg",
       "name": "HH Kasse und Hasselblad",
-      "akku": 20,
+      "akku": 19,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Hamburg",
       "name": "HH Laden Mitte",
-      "akku": 43,
+      "akku": 42,
       "sd": "ok",
       "online": true
     },
@@ -39,7 +39,7 @@
     {
       "store": "München",
       "name": "Kamera Eingang München",
-      "akku": 57,
+      "akku": 56,
       "sd": "ok",
       "online": true
     },
@@ -60,7 +60,7 @@
     {
       "store": "Oberhausen",
       "name": "Kasse Store Oberhausen",
-      "akku": 83,
+      "akku": 82,
       "sd": "ok",
       "online": true
     },
