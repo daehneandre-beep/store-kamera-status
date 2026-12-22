@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-22T18:35:09+01:00",
+  "aktualisiert": "2026-12-22T18:46:05+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -67,7 +67,7 @@
     {
       "store": "Oberhausen",
       "name": "Oberhausen Lager",
-      "akku": 73,
+      "akku": 72,
       "sd": "ok",
       "online": true
     }
