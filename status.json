@@ -1,10 +1,10 @@
 {
-  "aktualisiert": "2026-12-23T20:04:59+01:00",
+  "aktualisiert": "2026-12-23T20:15:55+01:00",
   "kameras": [
     {
       "store": "Hamburg",
       "name": "HH Hamburg Vorne",
-      "akku": 10,
+      "akku": 9,
       "sd": "ok",
       "online": true
     },
