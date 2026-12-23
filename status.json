@@ -1,10 +1,10 @@
 {
-  "aktualisiert": "2026-12-23T10:35:38+01:00",
+  "aktualisiert": "2026-12-23T10:46:36+01:00",
   "kameras": [
     {
       "store": "Hamburg",
       "name": "HH Hamburg Vorne",
-      "akku": 58,
+      "akku": 57,
       "sd": "ok",
       "online": true
     },
@@ -18,7 +18,7 @@
     {
       "store": "Hamburg",
       "name": "HH Laden Mitte",
-      "akku": 57,
+      "akku": 59,
       "sd": "ok",
       "online": true
     },
