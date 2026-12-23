@@ -1,10 +1,10 @@
 {
-  "aktualisiert": "2026-12-23T15:09:35+01:00",
+  "aktualisiert": "2026-12-23T15:20:32+01:00",
   "kameras": [
     {
       "store": "Hamburg",
       "name": "HH Hamburg Vorne",
-      "akku": 35,
+      "akku": 34,
       "sd": "ok",
       "online": true
     },
@@ -53,14 +53,14 @@
     {
       "store": "Oberhausen",
       "name": "Can Oberhausen vorne",
-      "akku": 90,
+      "akku": 89,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Oberhausen",
       "name": "Kasse Store Oberhausen",
-      "akku": 94,
+      "akku": 96,
       "sd": "ok",
       "online": true
     },
