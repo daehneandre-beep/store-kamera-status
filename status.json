@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-28T16:29:50+01:00",
+  "aktualisiert": "2026-12-28T16:40:41+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -18,7 +18,7 @@
     {
       "store": "Hamburg",
       "name": "HH Laden Mitte",
-      "akku": 72,
+      "akku": 71,
       "sd": "ok",
       "online": true
     },
@@ -46,7 +46,7 @@
     {
       "store": "München",
       "name": "Kamera Kasse München",
-      "akku": 44,
+      "akku": 43,
       "sd": "ok",
       "online": true
     },
