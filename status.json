@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-29T17:40:16+01:00",
+  "aktualisiert": "2026-12-29T17:51:08+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -18,7 +18,7 @@
     {
       "store": "Hamburg",
       "name": "HH Laden Mitte",
-      "akku": 38,
+      "akku": 37,
       "sd": "ok",
       "online": true
     },
@@ -67,7 +67,7 @@
     {
       "store": "Oberhausen",
       "name": "Oberhausen vorne",
-      "akku": 87,
+      "akku": 86,
       "sd": "ok",
       "online": true
     }
