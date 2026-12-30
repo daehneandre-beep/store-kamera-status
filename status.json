@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-30T09:13:54+01:00",
+  "aktualisiert": "2026-12-30T09:24:46+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -54,7 +54,7 @@
       "store": "Oberhausen",
       "name": "Kasse Store Oberhausen",
       "akku": 100,
-      "sd": "unbekannt",
+      "sd": "ok",
       "online": true
     },
     {
