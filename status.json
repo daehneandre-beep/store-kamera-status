@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-30T20:06:54+01:00",
+  "aktualisiert": "2026-12-30T20:17:46+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -25,7 +25,7 @@
     {
       "store": "Hamburg",
       "name": "HH Lager",
-      "akku": 65,
+      "akku": 64,
       "sd": "ok",
       "online": true
     },
