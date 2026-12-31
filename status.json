@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-31T16:00:35+01:00",
+  "aktualisiert": "2026-12-31T16:11:28+01:00",
   "kameras": [
     {
       "store": "Hamburg",
@@ -46,21 +46,21 @@
     {
       "store": "München",
       "name": "Kamera Kasse München",
-      "akku": 86,
+      "akku": 85,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Oberhausen",
       "name": "Kasse Store Oberhausen",
-      "akku": 100,
+      "akku": 99,
       "sd": "ok",
       "online": true
     },
     {
       "store": "Oberhausen",
       "name": "Oberhausen Lager",
-      "akku": 66,
+      "akku": 65,
       "sd": "ok",
       "online": true
     },
